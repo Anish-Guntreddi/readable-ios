@@ -1,0 +1,59 @@
+name: ReadAble
+options:
+  bundleIdPrefix: com.anishguntreddi
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    GENERATE_INFOPLIST_FILE: YES
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: "1.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  ReadAble:
+    type: application
+    platform: iOS
+    sources:
+      - ReadAble
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.anishguntreddi.readable
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+  ReadAbleTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - ReadAbleTests
+    settings:
+      base:
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+    dependencies:
+      - target: ReadAble
+  ReadAbleUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - ReadAbleUITests
+    dependencies:
+      - target: ReadAble
+schemes:
+  ReadAble:
+    build:
+      targets:
+        ReadAble: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - ReadAbleTests
+        - ReadAbleUITests
